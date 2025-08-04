@@ -1,0 +1,322 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+      <title>Rideshare</title>
+      
+      <!-- Favicon -->
+      <link rel="shortcut icon" href="../assets/images/favicon.ico" />
+      
+      <link rel="stylesheet" href="/static/assets/css/backend-plugin.min.css">
+      <link rel="stylesheet" href="/static/assets/css/backend.css?v=1.0.0">
+      <link href="https://cdn.jsdelivr.net/npm/fullcalendar@5.10.1/main.min.css" rel="stylesheet">
+
+    </head>
+  <body class="  ">
+    <!-- loader Start -->
+    <div id="loading">
+          <div id="loading-center">
+          </div>
+    </div>
+    <!-- loader END -->
+    <!-- Wrapper Start -->
+    <div class="wrapper">
+      <div class="iq-sidebar  sidebar-default  ">
+        <div class="iq-sidebar-logo d-flex align-items-end justify-content-between">
+            <a href="{% url 'dashboard' %}" class="header-logo">
+               <img src="/static/assets/images/logo3.jpg" class="img-fluid rounded-normal light-logo" style="width: 170px; height: 120px;" alt="logo">
+               <img src="/static/assets/images/logo-dark.png" class="img-fluid rounded-normal d-none sidebar-light-img" alt="logo">
+               {% comment %} <span class="text-sm" style="font-size: 1rem;">Ride Share</span>             {% endcomment %}
+           </a>
+           <div class="side-menu-bt-sidebar-1">
+                   <svg xmlns="http://www.w3.org/2000/svg" class="text-light wrapper-menu" width="30" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                   </svg>
+               </div>
+       </div>
+          <div class="data-scrollbar" data-scroll="1">
+              <nav class="iq-sidebar-menu">
+                  <ul id="iq-sidebar-toggle" class="side-menu">
+                    
+                    <li class=" sidebar-layout">
+                        <a href="{% url 'dashboard' %}" class="svg-icon">
+                            <i class="">
+                                <svg class="svg-icon" id="iq-user-1-1" xmlns="http://www.w3.org/2000/svg"
+                                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </i>
+                            <span class="ml-2">Driver Request</span>
+                        </a>
+                    </li>
+                      <li class=" sidebar-layout">
+                          <a href="{% url 'family' %}" class="svg-icon">
+                            <i class="">
+                                <svg class="svg-icon" id="iq-user-1-1" xmlns="http://www.w3.org/2000/svg"
+                                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </i>
+                              <span class="ml-2">Family Request</span>
+                          </a>
+                      </li>
+                     
+                      
+                       <li class=" sidebar-layout">
+                          <a href="{% url 'rider' %}" class="svg-icon">
+                            <i class="">
+                                <svg class="svg-icon" id="iq-user-1-1" xmlns="http://www.w3.org/2000/svg"
+                                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </i>
+                            <span class="ml-2">Rider Request</span>
+                          </a>
+                      </li>
+                      <li class=" sidebar-layout">
+                        <a href="{% url 'seeker' %}" class="svg-icon">
+                          <i class="">
+                                <svg class="svg-icon" id="iq-user-1-1" xmlns="http://www.w3.org/2000/svg"
+                                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </i>
+                          <span class="ml-2">Seeker Request</span>
+                        </a>
+                    </li> 
+
+                    <li class=" sidebar-layout">
+                        <a href="{% url 'list_driver' %}" class="svg-icon">
+                            <i class="">
+                                <svg class="svg-icon" id="iq-user-1-1" xmlns="http://www.w3.org/2000/svg"
+                                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </i>
+                            <span class="ml-2">Driver</span>
+                        </a>
+                    </li>
+                      <li class=" sidebar-layout">
+                          <a href="{% url 'list_family' %}" class="svg-icon">
+                            <i class="">
+                                <svg class="svg-icon" id="iq-user-1-1" xmlns="http://www.w3.org/2000/svg"
+                                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </i>
+                              <span class="ml-2">Family</span>
+                          </a>
+                      </li>
+                     
+                      
+                       <li class=" sidebar-layout">
+                          <a href="{% url 'list_rider' %}" class="svg-icon">
+                            <i class="">
+                                <svg class="svg-icon" id="iq-user-1-1" xmlns="http://www.w3.org/2000/svg"
+                                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </i>
+                            <span class="ml-2">Rider</span>
+                          </a>
+                      </li>
+                      <li class=" sidebar-layout">
+                        <a href="{% url 'list_seeker' %}" class="svg-icon">
+                          <i class="">
+                                <svg class="svg-icon" id="iq-user-1-1" xmlns="http://www.w3.org/2000/svg"
+                                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </i>
+                          <span class="ml-2">Seeker</span>
+                        </a>
+                    </li> 
+                      <li class=" sidebar-layout">
+                        <a href="{% url 'family_ride' %}" class="svg-icon">
+                          <i>
+                              <svg class="svg-icon" id="iq-form-1" width="18" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" style="stroke-dasharray: 74, 94; stroke-dashoffset: 0;"></path>
+                              </svg>
+                          </i><span class="ml-2">Family Ride</span>
+                        </a>
+                    </li> 
+                      <li class=" sidebar-layout">
+                        <a href="{% url 'driver_ride_req' %}" class="svg-icon">
+                          <i>
+                              <svg class="svg-icon" id="iq-form-1" width="18" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" style="stroke-dasharray: 74, 94; stroke-dashoffset: 0;"></path>
+                              </svg>
+                          </i><span class="ml-2">Driver Ride Request</span>
+                        </a>
+                    </li>
+                    <li class=" sidebar-layout">
+                      <a href="{% url 'ride_route' %}" class="svg-icon">
+                        <i>
+                            <svg class="svg-icon" id="iq-form-1" width="18" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" style="stroke-dasharray: 74, 94; stroke-dashoffset: 0;"></path>
+                            </svg>
+                        </i><span class="ml-2">Ride Route</span>
+                      </a>
+                  </li>  
+                    <li class=" sidebar-layout">
+                      <a href="{% url 'vehicles' %}" class="svg-icon">
+                        <i>
+                            <svg class="svg-icon" id="iq-form-1" width="18" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" style="stroke-dasharray: 74, 94; stroke-dashoffset: 0;"></path>
+                            </svg>
+                        </i><span class="ml-2">Vehicles</span>
+                      </a>
+                  </li>  
+                    <li class=" sidebar-layout">
+                      <a href="{% url 'ride_request' %}" class="svg-icon">
+                        <i>
+                            <svg class="svg-icon" id="iq-form-1" width="18" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" style="stroke-dasharray: 74, 94; stroke-dashoffset: 0;"></path>
+                            </svg>
+                        </i><span class="ml-2">Ride Request</span>
+                      </a>
+                  </li>  
+                    <li class=" sidebar-layout">
+                      <a href="{% url 'feedback' %}" class="svg-icon">
+                        <i>
+                            <svg class="svg-icon" id="iq-form-1" width="18" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" style="stroke-dasharray: 74, 94; stroke-dashoffset: 0;"></path>
+                            </svg>
+                        </i><span class="ml-2">Feedback</span>
+                      </a>
+                  </li>  
+                    <li class=" sidebar-layout">
+                      <a href="{% url 'complaints' %}" class="svg-icon">
+                        <i>
+                            <svg class="svg-icon" id="iq-form-1" width="18" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" style="stroke-dasharray: 74, 94; stroke-dashoffset: 0;"></path>
+                            </svg>
+                        </i><span class="ml-2">Complaints</span>
+                      </a>
+                  </li>  
+                  <br>
+                  <br>
+                  <br>
+                  <br>
+                  <br>
+                       
+                    
+                    {% comment %} <li class=" sidebar-layout">
+                        <a href="" class="svg-icon">
+                            <i class="">
+                                <svg class="svg-icon" width="18" id="iq-ui-1-16" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" style="stroke-dasharray: 63, 83; stroke-dashoffset: 0;"></path>
+                                </svg>
+                            </i><span class="ml-2">Notification</span>
+                        </a>
+                    </li>    {% endcomment %}
+                  </ul>
+              </nav>
+              <div class="pt-5 pb-5"></div>
+          </div>
+      </div>
+       <div class="iq-top-navbar ">
+          <div class="iq-navbar-custom mt-2">
+              <nav class="navbar navbar-expand-lg navbar-light p-0">
+                  <div class="side-menu-bt-sidebar">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="text-secondary wrapper-menu" width="30" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                      </svg>
+                  </div>
+                  <div class="d-flex align-items-center">
+                      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"  aria-label="Toggle navigation">
+                          <svg xmlns="http://www.w3.org/2000/svg" class="text-secondary" width="30" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                          </svg>
+                      </button>
+                    {% if request.session.d_id %}
+                    <a href="{% url 'profile' %}" class="svg-icon">
+                        <img src="/static/assets/images/user/1.jpg" class="img-fluid avatar-rounded" style="height:40px; width:40px;" alt="user">
+                        <span class="mb-0 ml-2 user-name font-weight-bold text-capitalize" style="color: #3B0404;">{{request.session.d_name}}</span>
+                    </a>
+                    {% elif user.is_superuser %}
+                        <img src="/static/assets/images/user/1.jpg" class="img-fluid avatar-rounded" style="height:40px; width:40px;" alt="user">
+                        <span class="mb-0 ml-2 user-name font-weight-bold text-capitalize" style="color: #3B0404;">Admin</span>
+                    {% endif %}
+
+                      <div class="collapse navbar-collapse ml-3" id="navbarSupportedContent">
+                        <a href="{% url 'logout' %}" class="btn btn-primary btn-sm">Logout</a>                                        
+                      </div>
+                  </div>
+              </nav>
+          </div>
+      </div>
+      
+        {% block content %}
+            
+        {% endblock content %}
+        
+
+    </div>
+    <!-- Wrapper End-->
+
+        <!-- Backend Bundle JavaScript -->
+    <script src="/static/assets/js/backend-bundle.min.js"></script>
+    <!-- Chart Custom JavaScript -->
+    <script src="/static/assets/js/customizer.js"></script>
+    
+    <script src="/static/assets/js/sidebar.js"></script>
+    
+    <!-- Flextree Javascript-->
+    <script src="/static/assets/js/flex-tree.min.js"></script>
+    <script src="/static/assets/js/tree.js"></script>
+    
+    <!-- Table Treeview JavaScript -->
+    <script src="/static/assets/js/table-treeview.js"></script>
+    
+    <!-- SweetAlert JavaScript -->
+    <script src="/static/assets/js/sweetalert.js"></script>
+    
+    <!-- Vectoe Map JavaScript -->
+    <script src="/static/assets/js/vector-map-custom.js"></script>
+    
+    <!-- Chart Custom JavaScript -->
+    <script src="/static/assets/js/chart-custom.js"></script>
+    <script src="/static/assets/js/charts/01.js"></script>
+    <script src="/static/assets/js/charts/02.js"></script>
+    
+    <!-- slider JavaScript -->
+    <script src="/static/assets/js/slider.js"></script>
+    
+    <!-- Emoji picker -->
+    <script src="/static/assets/vendor/emoji-picker-element/index.js" type="module"></script>
+    
+    
+    <!-- app JavaScript -->
+    <script src="/static/assets/js/app.js"></script>  
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.10.1/main.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+function downloadPDF(url) {
+    const link = document.createElement('a');
+    link.href = url;
+    link.setAttribute('download', 'aadhaar.pdf'); // You can customize filename
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+}
+</script>
+
+    {% block scripts %}
+            
+    {% endblock scripts %}
+
+</body>
+</html>

@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="content-page">
+    <div class="container-fluid">
+        <section class="section-pro">
+            <div class="card mx-auto" style="max-width: 600px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); border-radius: 10px;">
+                <div class="card-body text-center">
+                    <div class="profile-container">
+                        <!-- Profile Image -->
+                        {% comment %} <img src="{{ profile.image.url }}" alt="Profile Image" class="img-fluid rounded-circle mb-3" style="width: 150px; height: 150px; object-fit: cover; border: 3px solid #f8f9fa;"> {% endcomment %}
+                        
+                        <!-- Profile Name -->
+                        <h2 class="text-dark font-weight-bold">{{ profile.name }}</h2>
+                        
+                        <!-- Profile Details -->
+                        <p class="text-secondary mb-1"><strong>Email:</strong> {{ profile.email }}</p>
+                        <p class="text-secondary mb-1"><strong>Phone:</strong> {{ profile.phone }}</p>
+                        
+                        <!-- Edit Button -->
+                        <a href="{% url 'edit_profile' %}" class="btn btn-warning btn-sm mt-2">
+                            Edit Profile
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+{% endblock content %}

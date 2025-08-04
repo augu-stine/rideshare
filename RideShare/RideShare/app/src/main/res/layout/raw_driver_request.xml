@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="12dp"
+    android:elevation="6dp"
+    app:cardCornerRadius="16dp"
+    app:cardBackgroundColor="@android:color/white">
+
+    <LinearLayout
+        android:id="@+id/cardRideItem"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Route Info -->
+        <TextView
+            android:id="@+id/textStartPoint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="From: C.P.T Junction"
+            android:textColor="#222222"
+            android:textStyle="bold"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/textEndPoint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="To: Kaloor Stadium"
+            android:textColor="#444444"
+            android:layout_marginTop="2dp"
+            android:textSize="15sp" />
+
+        <!-- Date and Time -->
+        <TextView
+            android:id="@+id/textDateTime"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Date &amp; Time: 05 June, 3:15 PM"
+            android:textColor="#666666"
+            android:layout_marginTop="8dp"
+            android:textSize="14sp" />
+
+        <!-- Seats -->
+        <TextView
+            android:id="@+id/textVehicleType"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Vehicle : Maruthi Baleno ● Hatchback ● Petrol"
+            android:textColor="#666666"
+            android:layout_marginTop="4dp"
+            android:textSize="14sp" />
+
+        <!-- Seats -->
+        <TextView
+            android:id="@+id/textPrice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Price : 350 Rs."
+            android:textColor="#666666"
+            android:layout_marginTop="4dp"
+            android:textSize="14sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="end"
+            android:orientation="horizontal">
+
+            <!-- Button -->
+            <Button
+                android:id="@+id/btnContact"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Contact"
+                android:textStyle="bold"
+                android:layout_marginRight="8dp"
+                android:backgroundTint="#4CAF50"
+                android:textColor="@android:color/white"
+                android:drawablePadding="8dp" />
+
+            <!-- Button -->
+            <Button
+                android:id="@+id/btnCancelRide"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                android:text="Cancel"
+                android:textStyle="bold"
+                android:layout_marginRight="8dp"
+                android:backgroundTint="#F44336"
+                android:textColor="@android:color/white"
+                android:drawablePadding="8dp" />
+
+            <!-- Button -->
+            <Button
+                android:id="@+id/btnRouteRide"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Route"
+                android:layout_marginRight="8dp"
+                android:textStyle="bold"
+                android:backgroundTint="#03A9F4"
+                android:textColor="@android:color/white"
+                android:drawablePadding="8dp" />
+
+            <!-- Button -->
+            <Button
+                android:id="@+id/btnAcceptRide"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Accept"
+                android:textStyle="bold"
+                android:backgroundTint="#4CAF50"
+                android:textColor="@android:color/white"
+                android:drawablePadding="8dp" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</androidx.cardview.widget.CardView>

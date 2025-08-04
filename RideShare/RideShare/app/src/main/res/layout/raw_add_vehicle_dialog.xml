@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:padding="24dp"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@color/white">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Add Vehicle"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="8dp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Model Name"
+        android:textSize="16sp" />
+
+    <EditText
+        android:id="@+id/editTextModelName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:padding="8dp"
+        android:hint="eg. Swift"
+        android:textColorHint="#EBD3D3D3"
+        android:textColor="@color/white"
+        android:background="@drawable/rect_edit_text"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Make"
+        android:textSize="16sp" />
+
+    <EditText
+        android:id="@+id/editTextMake"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:padding="8dp"
+        android:hint="eg. Maruthi suzuki"
+        android:textColorHint="#EBD3D3D3"
+        android:textColor="@color/white"
+        android:background="@drawable/rect_edit_text"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Type"
+        android:textSize="16sp" />
+
+    <EditText
+        android:id="@+id/editTextVehicleType"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:padding="8dp"
+        android:hint="eg. Hatchback"
+        android:textColorHint="#EBD3D3D3"
+        android:textColor="@color/white"
+        android:background="@drawable/rect_edit_text"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Gas"
+        android:textSize="16sp" />
+
+    <EditText
+        android:id="@+id/editTextGas"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:padding="8dp"
+        android:hint="eg. Petrol"
+        android:textColorHint="#EBD3D3D3"
+        android:textColor="@color/white"
+        android:background="@drawable/rect_edit_text"/>
+
+    <Button
+        android:id="@+id/btnAdd"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Add"
+        android:layout_marginTop="15dp"
+        android:backgroundTint="@color/primary"
+        android:textColor="@android:color/white"/>
+
+</LinearLayout>

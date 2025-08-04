@@ -1,0 +1,31 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.RideShare" parent="Theme.Material3.Light.NoActionBar">
+        <!-- Surface colors -->
+        <item name="colorSurface">@color/white</item>
+        <item name="colorOnSurface">@color/white</item>
+
+        <!-- Set global background color for all activities -->
+        <item name="android:windowBackground">@color/primary</item>
+
+        <!-- Primary colors (for App Bar) -->
+        <item name="colorPrimary">@color/secondary</item>
+        <item name="colorPrimaryContainer">@color/white</item>
+        <item name="colorOnPrimary">@color/white</item>
+
+        <!-- Optional: Remove white overlay caused by elevation -->
+        <item name="elevationOverlayEnabled">false</item>
+
+        <!-- System bars -->
+        <item name="android:statusBarColor">?attr/colorPrimary</item>
+        <item name="android:navigationBarColor">?attr/colorSurface</item>
+        <item name="android:windowLightStatusBar">false</item>
+
+        <!-- Mandatory for Material 3 -->
+        <item name="android:windowTranslucentStatus">false</item>
+        <item name="android:windowTranslucentNavigation">false</item>
+    </style>
+
+    <style name="Theme.RideShare" parent="Base.Theme.RideShare" />
+
+</resources>

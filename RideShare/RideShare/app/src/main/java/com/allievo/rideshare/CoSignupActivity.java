@@ -1,0 +1,202 @@
+package com.allievo.rideshare;
+
+import android.content.Intent;
+import android.database.Cursor;
+import android.net.Uri;
+import android.os.Bundle;
+import android.provider.OpenableColumns;
+import android.util.Base64;
+import android.util.Log;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.activity.EdgeToEdge;
+import androidx.annotation.Nullable;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+import com.allievo.rideshare.Utils.GlobalPreference;
+import com.android.volley.AuthFailureError;
+import com.android.volley.Request;
+import com.android.volley.RequestQueue;
+import com.android.volley.toolbox.StringRequest;
+import com.android.volley.toolbox.Volley;
+
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.HashMap;
+import java.util.Map;
+
+public class CoSignupActivity extends AppCompatActivity {
+
+    private EditText nameET, emailET, phoneET, passwordET;
+    private TextView aadhaarET;
+    private Button registerButton;
+    private String ip;
+    private String aadhaar_fileName, aadhaar_base64File;
+    
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_co_signup);
+
+        GlobalPreference preference = new GlobalPreference(this);
+        ip = preference.RetriveIP();
+
+        initViews();
+
+        registerButton.setOnClickListener(v -> {
+            String name = nameET.getText().toString();
+            String email = emailET.getText().toString();
+            String phone = phoneET.getText().toString();
+            String password = passwordET.getText().toString();
+            if( name.isEmpty() || email.isEmpty() || phone.isEmpty() || aadhaar_fileName.isEmpty() || password.isEmpty()){
+                Toast.makeText(this, "Please fill all fields", Toast.LENGTH_SHORT).show();
+            }else if (!isValidPhoneNumber(phone)){
+                Toast.makeText(this, "Please enter a valid phone number", Toast.LENGTH_SHORT).show();
+            }else if (!isValidEmail(email)){
+                Toast.makeText(this, "Please enter a valid email", Toast.LENGTH_SHORT).show();
+            }
+            else
+                register();
+        });
+
+        aadhaarET.setOnClickListener(v -> {
+            Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
+            intent.setType("*/*"); // or use "image/*" for images only
+            startActivityForResult(intent, 101);
+        });
+        
+    }
+
+    private void register() {
+
+        String name = nameET.getText().toString();
+        String email = emailET.getText().toString();
+        String phone = phoneET.getText().toString();
+        String password = passwordET.getText().toString();
+
+        StringRequest request = new StringRequest(Request.Method.POST, "http://"+ip+"/rideshare/family_register.php", s -> {
+            Log.d("******", "onResponse: "+s.trim());
+            String result = s.trim();
+            try {
+                JSONObject jsonObject = new JSONObject(result);
+                String status = jsonObject.getString("status");
+                String message = jsonObject.getString("message");
+
+                Toast.makeText(CoSignupActivity.this, message, Toast.LENGTH_SHORT).show();
+
+                if(status.equals("success")){
+                    finish();
+                }
+            } catch (JSONException e) {
+                throw new RuntimeException(e);
+            }
+        }, volleyError -> {
+            Log.d("******", "onErrorResponse: "+volleyError);
+            Toast.makeText(CoSignupActivity.this, "Please Try Again!", Toast.LENGTH_SHORT).show();
+        }){
+            @Nullable
+            @Override
+            protected Map<String, String> getParams() throws AuthFailureError {
+                Map<String, String> params = new HashMap<>();
+                params.put("name", name);
+                params.put("email", email);
+                params.put("phone", phone);
+                params.put("aadhaar_file", aadhaar_base64File);
+                params.put("aadhaar", aadhaar_fileName);
+                params.put("password", password);
+                return params;
+            }
+        };
+
+        RequestQueue queue = Volley.newRequestQueue(CoSignupActivity.this);
+        queue.add(request);
+
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+
+        if (requestCode == 101 && resultCode == RESULT_OK && data != null) {
+            Uri fileUri = data.getData();
+
+            try {
+                InputStream inputStream = getContentResolver().openInputStream(fileUri);
+                aadhaar_fileName = getFileName(fileUri);
+                aadhaarET.setText(aadhaar_fileName);
+                byte[] fileBytes = getBytes(inputStream);
+                aadhaar_base64File = Base64.encodeToString(fileBytes, Base64.DEFAULT);
+
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
+    public String getFileName(Uri uri) {
+        String result = null;
+
+        if (uri.getScheme().equals("content")) {
+            Cursor cursor = getContentResolver().query(uri, null, null, null, null);
+            try {
+                if (cursor != null && cursor.moveToFirst()) {
+                    result = cursor.getString(cursor.getColumnIndexOrThrow(OpenableColumns.DISPLAY_NAME));
+                }
+            } finally {
+                if (cursor != null) cursor.close();
+            }
+        }
+
+        if (result == null) {
+            result = uri.getPath();
+            int cut = result.lastIndexOf('/');
+            if (cut != -1) {
+                result = result.substring(cut + 1);
+            }
+        }
+
+        return result;
+    }
+
+    public byte[] getBytes(InputStream inputStream) throws IOException {
+        ByteArrayOutputStream byteBuffer = new ByteArrayOutputStream();
+        int bufferSize = 1024;
+        byte[] buffer = new byte[bufferSize];
+        int len;
+        while ((len = inputStream.read(buffer)) != -1) {
+            byteBuffer.write(buffer, 0, len);
+        }
+        return byteBuffer.toByteArray();
+    }
+
+    private void initViews() {
+
+        nameET = findViewById(R.id.nameEditText);
+        emailET = findViewById(R.id.emailEditText);
+        phoneET = findViewById(R.id.phoneEditText);
+        aadhaarET = findViewById(R.id.aadhaarEditText);
+        passwordET = findViewById(R.id.passwordEditText);
+        registerButton = findViewById(R.id.registerButton);
+    }
+
+    public boolean isValidPhoneNumber(String number) {
+        String phoneNumberPattern = "^(\\+91[-\\s]?)?[6-9]\\d{9}$";
+        return number.matches(phoneNumberPattern);
+    }
+
+    public boolean isValidEmail(String email) {
+        String emailPattern = "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,6}$";
+        return email.matches(emailPattern);
+    }
+}

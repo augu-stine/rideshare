@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/cardRideRequest"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="12dp"
+    android:elevation="5dp"
+    app:cardCornerRadius="16dp"
+    app:cardBackgroundColor="@android:color/white">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Route Info -->
+        <TextView
+            android:id="@+id/textStartLocation"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="From: Edapally"
+            android:textColor="#222222"
+            android:textStyle="bold"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/textEndLocation"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="To: Vytilla Hub"
+            android:textColor="#444444"
+            android:layout_marginTop="2dp"
+            android:textSize="15sp" />
+
+        <!-- Date & Time -->
+        <TextView
+            android:id="@+id/textRideDateTime"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Date &amp; Time: 2025-06-05 15:15"
+            android:textColor="#666666"
+            android:layout_marginTop="6dp"
+            android:textSize="14sp" />
+
+        <!-- Status -->
+        <TextView
+            android:id="@+id/textPrice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Status: Pending"
+            android:textColor="#4CAF50"
+            android:textStyle="bold"
+            android:layout_marginTop="6dp"
+            android:textSize="14sp" />
+
+        <!-- Status -->
+        <TextView
+            android:id="@+id/textRideStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Status: Pending"
+            android:textColor="@android:color/holo_orange_dark"
+            android:textStyle="bold"
+            android:layout_marginTop="6dp"
+            android:textSize="14sp" />
+
+        <!-- Cancel Button -->
+        <Button
+            android:id="@+id/btnCancelRequest"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Cancel"
+            android:layout_marginTop="12dp"
+            android:backgroundTint="#F44336"
+            android:textColor="@android:color/white"
+            android:textStyle="bold"
+            android:drawablePadding="8dp" />
+
+        <!-- Cancel Button -->
+        <Button
+            android:id="@+id/btnPay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Pay"
+            android:layout_marginTop="4dp"
+            android:backgroundTint="#4CAF50"
+            android:textColor="@android:color/white"
+            android:textStyle="bold"
+            android:drawablePadding="8dp" />
+
+    </LinearLayout>
+
+</androidx.cardview.widget.CardView>

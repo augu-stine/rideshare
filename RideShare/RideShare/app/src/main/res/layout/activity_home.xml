@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="bottom"
+    android:paddingTop="@dimen/action_bar_height"
+    android:paddingLeft="@dimen/layout_padding"
+    android:paddingRight="@dimen/layout_padding"
+    android:paddingBottom="@dimen/layout_padding"
+    tools:context=".HomeActivity">
+    
+    <ImageView
+        android:layout_width="wrap_content"
+        android:layout_height="200dp"
+        android:layout_centerVertical="true"
+        android:src="@drawable/icon"/>
+    
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_alignParentBottom="true"
+        android:layout_height="wrap_content">
+        
+
+    <Button
+        android:id="@+id/carOwnerButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Car Owner"/>
+
+    <Button
+        android:id="@+id/driverButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Driver"/>
+
+    <Button
+        android:id="@+id/riderButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Rider"/>
+
+    <Button
+        android:id="@+id/seekerButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Seeker"/>
+
+    </LinearLayout>
+        
+
+</RelativeLayout>
